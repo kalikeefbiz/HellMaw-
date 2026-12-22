@@ -215,7 +215,7 @@ let last = 0; function tick(t) { if (!DEBUG || !window.__stop) requestAnimationF
 // ---------------------------------------------------------------- boot
 async function boot() {
   const A = 'assets/', gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tl = new THREE.TextureLoader(); let done = 0, total = 0; const tk = (p) => { total++; return p.then(r => { hud.progress(++done / total); return r; }); };
-  const glb = (n) => tk(gl.loadAsync(A + n + '.glb')), tex = (n, srgb, flip = false) => tk(tl.loadAsync(A + n + '.webp').then(t => { t.flipY = flip; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }));
+  const glb = (n) => tk(fetch(A + n + '.json').then(r => { if (!r.ok) throw new Error(n + ' ' + r.status); return r.json(); }).then(j => gl.parseAsync(Uint8Array.from(atob(j.glb), c => c.charCodeAt(0)).buffer, A))), tex = (n, srgb, flip = false) => tk(tl.loadAsync(A + n + '.webp').then(t => { t.flipY = flip; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }));
   const a = {}, M = {}, jobs = [], put = (o, k, p) => jobs.push(p.then(v => { o[k] = v; }));
   for (const n of ['hull', 'pod', 'joint']) { put(a, n, glb(n)); put(a, n + '_shadow', glb(n + '_shadow')); for (const k of ['base', 'normal', 'orm', 'emissive']) put(a, `${n}_${k}`, tex(`${n}_${k}`, k === 'base' || k === 'emissive')); }
   put(a, 'emblem', tex('emblem', true, true)); put(a, 'eagle', tex('ua_eagle', true, true));
