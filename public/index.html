@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HellMaw</title>
+<meta name="claude:search" content="HellMaw is a 3D sci-fi action game. The player drives a four-armed tank mecha through an open red quarry, burns alien swarms with sustained beams, destroys three hives and fights a towering godly mecha. Dark red haze, fire and lightning. Mech shooter, boss fight, horde game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-s="load">
+<canvas id="scene" aria-label="HellMaw battlefield"></canvas>
+<div id="load"><img src="assets/hellmaw-logo.webp" alt="HellMaw" width="1100" height="361"><div class="track"><i id="bar"></i></div><p id="fail" hidden>HellMaw could not start on this device. It needs a browser with WebGL 2.</p></div>
+
+<div id="hud">
+  <svg id="ret" viewBox="-100 -100 200 200" aria-hidden="true">
+    <g class="spin"><path d="M-58-58A82 82 0 0 1 58-58"/><path d="M-58 58A82 82 0 0 0 58 58"/></g>
+    <circle r="66"/><path class="fillarc" pathLength="1" d="M-74 38A83 83 0 0 1-74-38"/><path class="fillarc" pathLength="1" d="M74 38A83 83 0 0 0 74-38"/>
+    <path class="x" d="M-15 0h9M15 0h-9M0-15v9M0 15v-9"/><text id="dist" y="44" text-anchor="middle"></text>
+  </svg>
+  <div id="arrows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="hit" aria-hidden="true"><i></i></div>
+  <header>
+    <button type="button" id="b-pause" class="sq" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="l"><small>Threat</small><b id="threat">1</b></div>
+    <div class="plate"><span id="obj"></span></div>
+    <div class="r"><small>Score</small><b id="score">0</b><em id="combo"></em></div>
+  </header>
+  <div id="boss"><span id="boss-n"></span><div class="hpb"><i></i></div><div class="stb"><i></i></div></div>
+  <div id="acts">
+    <button type="button" id="b-salvo" aria-label="Salvo"><svg viewBox="0 0 24 24"><path d="M4 14 14 4l2-1-1 2L5 15zM8 18 18 8l2-1-1 2L9 19zM13 21l6-6 2-1-1 2-6 6z"/></svg></button>
+    <button type="button" id="b-repair" aria-label="Repair"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/></svg><u id="rep-n">3</u></button>
+    <button type="button" id="b-boost">Boost</button>
+    <button type="button" id="b-fire">Fire</button>
+  </div>
+  <footer>
+    <div class="cell" id="hp"><span>Integrity</span><b id="hp-n">100%</b><div class="seg"><i></i></div></div>
+    <button type="button" id="b-maw" aria-label="Maw"><img src="assets/emblem.webp" alt="" width="192" height="192"><span>Maw</span></button>
+    <div class="cell" id="heat"><span>Reactor</span><b id="heat-n">0%</b><div class="seg"><i></i></div></div>
+    <div id="en"><i></i></div>
+  </footer>
+</div>
+<div id="stick" aria-hidden="true"><i id="knob"></i></div>
+<div id="msg" aria-live="polite"><b id="msg-t"></b><span id="msg-s"></span></div>
+
+<section id="title" hidden>
+  <div class="head"><img src="assets/hellmaw-logo.webp" alt="HellMaw" width="1100" height="361"><p class="tag">Not invincible. Inevitable.</p></div>
+  <div class="panel">
+    <div id="tiers" role="group" aria-label="Difficulty"></div><p id="tier-n"></p>
+    <button type="button" class="go" id="go">Deploy</button>
+    <p id="how"></p><p id="best"></p>
+  </div>
+</section>
+<section id="pause" class="modal" hidden><h2>Paused</h2><button type="button" class="go" id="resume">Resume</button><button type="button" class="alt" id="snd"></button><button type="button" class="alt" id="quit">Leave the fight</button></section>
+<section id="end" class="modal" hidden><h2 id="end-t"></h2><p id="end-s"></p><strong id="end-n"></strong><p id="end-b"></p><button type="button" class="go" id="again">Deploy again</button><button type="button" class="alt" id="home">Main menu</button></section>
+<script type="module" src="game.js"></script>
+</body>
+</html>
